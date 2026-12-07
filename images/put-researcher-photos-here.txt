@@ -1,1 +1,0 @@
-Put researcher photos in this folder. Then write the photo's path in data.js, for example: photo: "images/juan.jpg"
