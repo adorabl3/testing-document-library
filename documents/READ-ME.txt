@@ -1,0 +1,19 @@
+THE "documents" FOLDER
+
+Every category has its OWN folder here, named like the category:
+
+    documents/Category_1   <- the files of "Category 1"
+    documents/Category_2   <- the files of "Category 2"
+    documents/Category_3   <- the files of "Category 3"
+
+WHEN YOU ADD A DOCUMENT
+  1. Put the file (PDF or Excel) inside its category's folder.
+  2. Add ONE line for it in data.js. The instructions are at the top of data.js.
+
+WHEN YOU ADD A CATEGORY
+  1. Create a new folder here (for example Category_4) and put its files in it.
+  2. Add a new category block in data.js.
+
+TIP: use the same name for the folder and the category so they are easy to match.
+Spelling and capital letters count: "Report.pdf" and "report.pdf" are different files
+once the website is online.

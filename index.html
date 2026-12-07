@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing Website</title>
+
+<!-- style.css controls how the page LOOKS (colors, sizes, spacing) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     This file is only the empty "skeleton" of the page.
+     The words and documents are NOT written here. They are filled in by
+     main.js, using what is written in data.js.
+     So you almost never need to edit this file.
+     ===================================================================== -->
+
+<!-- TOP OF THE PAGE: small label, big title, subtitle, short intro, row of books -->
+<div id="top-section">
+  <div class="page-width top-content">
+    <p class="top-label" id="site-label"></p>
+    <h1 id="site-title"></h1>
+    <p class="subtitle" id="site-subtitle"></p>
+    <p class="intro" id="site-intro"></p>
+
+    <!-- A yellow note. It stays hidden unless something is wrong -->
+    <div class="problem" id="problem-message" hidden></div>
+  </div>
+  <!-- The row of books (drawn by main.js, only for decoration) -->
+  <div class="bookshelf" id="bookshelf" aria-hidden="true"></div>
+</div>
+
+<!-- SEARCH BAR: the search box and the file type buttons.
+     This bar FOLLOWS the visitor: when the page is scrolled down, it stays stuck at the
+     top of the screen (see "#search-section" in style.css), so it is always within reach. -->
+<div id="search-section">
+  <div class="page-width search-area">
+    <input id="search-box" type="search" placeholder="Search documents" aria-label="Search documents">
+    <div class="type-chips" id="type-chips" role="group" aria-label="Show only one kind of file">
+      <button type="button" class="chip active" data-type="all" aria-pressed="true">All files</button>
+      <button type="button" class="chip" data-type="pdf" aria-pressed="false">PDF</button>
+      <button type="button" class="chip" data-type="excel" aria-pressed="false">Excel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MIDDLE OF THE PAGE: the document count, then one box for each category (made by main.js).
+     Each box has a Hide / Show button in its heading. -->
+<div id="documents-section">
+  <div class="page-width">
+    <p class="count-text" id="count-text" aria-live="polite"></p>
+    <div class="categories" id="categories"></div>
+    <noscript><p>Please turn on JavaScript in your browser to see the documents.</p></noscript>
+  </div>
+</div>
+
+<!-- BOTTOM OF THE PAGE: goal of the document and the researchers (made by main.js) -->
+<div id="bottom-section">
+  <div class="page-width" id="bottom-content"></div>
+</div>
+
+<!-- The two files that make the page work. Keep this order: data.js first, then main.js -->
+<script src="data.js"></script>
+<script src="main.js"></script>
+
+<!-- Safety check: if style.css or main.js could not be loaded, say so -->
+<script>
+  (function () {
+    var box = document.getElementById("problem-message");
+    function say(text) { if (box.hidden) { box.textContent = text; box.hidden = false; } }
+    if (typeof showPage !== "function") {
+      say("main.js could not be loaded. Keep index.html and main.js in the same folder. If you edited main.js, press F12 and open the Console tab to see the typing mistake.");
+    }
+    if (getComputedStyle(document.documentElement).getPropertyValue("--page-background").trim() === "") {
+      say("style.css could not be loaded. Keep index.html and style.css in the same folder.");
+    }
+  })();
+</script>
+</body>
+</html>
